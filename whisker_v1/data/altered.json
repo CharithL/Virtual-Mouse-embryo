@@ -1,0 +1,17 @@
+{
+  "note": "Altered mice. Only score.py may read this file. Values already known to the designers, so these are retrospective tests.",
+  "anibal_martinez_2025": {
+    "doi": "10.1038/s41467-025-57052-w",
+    "E14": {"ctx_pad": 0.46, "ctx_lip": 1.34, "from": "text p.2"},
+    "E14_thalamus": {"thal_pad": 0.2, "thal_lip": 2.3, "from": "Fig 3f, read by eye, P3"},
+    "P0": {"ctx_pad": "ns", "ctx_lip": "ns", "from": "Fig 1h"},
+    "E14_nowaves": "same rescaling as E14, barrels absent (Fig 3e-h)",
+    "nowaves": "rescaling virtually absent, barrels absent (text p.4)"
+  },
+  "woolsey_wann_1976": {
+    "doi": "10.1002/cne.901700105",
+    "note": "Row C barrel area, % of normal, by removal day. Paper's day 1 = birth = P0. Read from the abstract.",
+    "rowC_percent": {"P0": 17, "P1": 16, "P2": 38, "P3": 52, "P4": 79, "P6": 100},
+    "also": "rows B and D grow to compensate; total area unchanged"
+  }
+}

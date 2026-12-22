@@ -1,0 +1,11 @@
+{
+  "note": "Normal (untouched) mouse only. The only measured file that calibration may read.",
+  "source": "Anibal-Martinez et al. 2025, doi 10.1038/s41467-025-57052-w",
+  "targets": {
+    "thal_overlap_E16": {"value": 34, "tol": 3, "from": "Fig 3b, bar read by eye, n=6"},
+    "ctx_overlap_E18": {"value": 30, "tol": 5, "from": "Fig 2f control, bar read by eye, n=9; evoked responses used as a stand-in for axon overlap"},
+    "ctx_overlap_P4": {"value": 5, "tol": 3, "from": "Fig 2f control, bar read by eye, n=9; same caveat"},
+    "thal_pad": {"value": 0.51, "tol": 0.05, "from": "Fig 1e control outline, traced by hand on ONE example section"},
+    "ctx_pad": {"value": 0.43, "tol": 0.05, "from": "Fig 1c control outline, traced by hand on ONE example brain"}
+  }
+}
