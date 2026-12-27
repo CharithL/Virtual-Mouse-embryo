@@ -71,12 +71,17 @@ def evaluate(deltas, predictions):
     }
 
 
+# The smallest margin CellGemma reports for itself anywhere in the model
+# card's benchmark table (Tahoe unseen cell line, SciPlex unseen pert./cell).
+PASS_MARGIN = 0.14
+
+
 def verdict(summary, wilcoxon_p):
     """The pass marks, fixed in PROTOCOL.md before any run."""
     m = summary["median_margin"]
     if not np.isfinite(m) or m <= 0:
         return "FAIL"
-    if m < 0.05:
+    if m < PASS_MARGIN:
         return "WEAK"
     if wilcoxon_p is not None and wilcoxon_p < 0.05:
         return "PASS"

@@ -20,10 +20,10 @@ and fix this file if they differ. Record what you found in PROTOCOL.md.
      fitted on neurons. Pick one, name it in PROTOCOL.md, and do not change it
      after seeing a score.
 """
-RETURNS_RESIDUAL_ONLY = True   # set from check 2 above
+RETURNS_RESIDUAL_ONLY = False  # ANSWERED: the ExpressionDecoder returns LFC directly
 
 MODEL_ID = "google/cellgemma-e4b"
-DECODER = None                 # set from check 3 above, e.g. "tahoe"
+DECODER = "tahoe"              # ANSWERED: 14 shipped; none neuronal. See PROTOCOL.md.
 
 
 def load(model_id=MODEL_ID, decoder=DECODER, device="cuda"):

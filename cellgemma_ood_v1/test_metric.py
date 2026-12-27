@@ -56,6 +56,8 @@ class TestMetric(unittest.TestCase):
         self.assertEqual(verdict({"median_margin": -0.1}, 0.001), "FAIL")
         self.assertEqual(verdict({"median_margin": 0.0}, 0.001), "FAIL")
         self.assertEqual(verdict({"median_margin": 0.03}, 0.001), "WEAK")
+        self.assertEqual(verdict({"median_margin": 0.13}, 0.001), "WEAK")
+        self.assertEqual(verdict({"median_margin": 0.14}, 0.001), "PASS")
         self.assertEqual(verdict({"median_margin": 0.20}, 0.40), "WEAK")
         self.assertEqual(verdict({"median_margin": 0.20}, 0.001), "PASS")
         self.assertEqual(verdict({"median_margin": float("nan")}, 0.001), "FAIL")

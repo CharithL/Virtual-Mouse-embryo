@@ -48,19 +48,53 @@ directly comparable to its published range.
 
 ## Pass marks
 
-Reference points from the preprint: 48.9% of achievable signal averaged over 32
-held-out splits; about 0.76 at the best split (Tahoe, unseen perturbations and
-cells); 0.16 at the worst (Virtual Cell Challenge), where the population average
-itself reaches 0.11 — a margin of 0.05.
+**Revised 27 December 2026, before any run**, from the model card's own
+benchmark table, which the setup script pulled off the shipped README. The
+first version of this file set the bar at a margin of 0.05, taken from a news
+report of the Virtual Cell Challenge split. The card's real table is far more
+demanding, so the bar goes up.
+
+| Dataset | Split | CellGemma | Mean shift | Margin |
+|---|---|---|---|---|
+| Tahoe | Unseen pert./cell | 0.76 | 0.56 | 0.20 |
+| Tahoe | Unseen perturbation | 0.56 | 0.26 | 0.30 |
+| Tahoe | Unseen mechanism | 0.56 | 0.30 | 0.26 |
+| Tahoe | Unseen cell line | 0.73 | 0.59 | 0.14 |
+| EmeraldBay | Unseen pert./cell | 0.48 | 0.30 | 0.18 |
+| EmeraldBay | Unseen perturbation | 0.25 | 0.05 | 0.20 |
+| EmeraldBay | Unseen mechanism | 0.34 | 0.08 | 0.26 |
+| EmeraldBay | Unseen cell line | 0.43 | 0.25 | 0.18 |
+| SciPlex | Unseen pert./cell | 0.23 | 0.09 | 0.14 |
+| SciPlex | Unseen perturbation | 0.28 | 0.10 | 0.18 |
+
+Every margin CellGemma reports is between 0.14 and 0.30. The smallest is 0.14,
+so that is the bar: anything less is below the worst result the model claims
+for itself.
 
 | Verdict | Condition | What follows |
 |---|---|---|
-| FAIL | median margin ≤ 0 | Does not generalise to developing neurons. Drop CellGemma from CHARITH. |
-| WEAK | 0 < median margin < 0.05 | No better than its worst published split. Not usable as a cascade component. |
-| PASS | median margin ≥ 0.05 and Wilcoxon signed-rank p < 0.05 | Worth one more dataset before any further consideration. |
+| FAIL | median margin at or below 0 | Does not generalise to developing neurons. Drop CellGemma from CHARITH. |
+| WEAK | 0 < median margin < 0.14 | Below its own worst published split. Not usable as a cascade component. |
+| PASS | median margin at or above 0.14 and Wilcoxon signed-rank p < 0.05 | Worth one more dataset before any further consideration. |
 
-Report the absolute median Pearson Δ alongside the margin, so the result can be
-placed against the 0.16–0.76 range.
+Note the absolute scores vary hugely by dataset: 0.76 on Tahoe, 0.23 on
+SciPlex. So the margin, not the absolute Pearson, is what carries the verdict.
+Report both.
+
+### Two baselines, both reported
+
+Each shipped decoder carries its own fixed `mean_delta_global.json` -- a
+dataset-wide mean shift fitted on cancer or immune data. There is no neuron
+decoder, so that baseline would be out of domain here, and beating it would be
+a hollow win against something no one studying neurons would use.
+
+So the prompt is given, and the margin computed against, a mean shift derived
+leave-one-out from the neuron dataset itself. That is the strongest simple
+alternative a researcher with this data actually has, and it is the comparison
+that decides whether CellGemma earns its place.
+
+The decoder's shipped mean shift is reported alongside, as a second number, so
+the gap between the two is visible.
 
 ## What a PASS would and would not mean
 
