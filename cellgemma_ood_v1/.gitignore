@@ -1,0 +1,4 @@
+results/predictions.npz
+results/score.json
+data/*.npz
+__pycache__/
