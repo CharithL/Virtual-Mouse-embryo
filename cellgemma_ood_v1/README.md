@@ -34,7 +34,12 @@ See [PROTOCOL.md](PROTOCOL.md) for the slots to fill, the pass marks and the
 known weaknesses. The pass marks are taken from the preprint's own worst
 reported split, not chosen freely.
 
+On a fresh GPU box, `vastai_setup.sh` does stage 1: deps, clone, scorer
+self-test, model download, and it prints the three answers `adapter.py` needs.
+It stops there on purpose.
+
 ```sh
+bash vastai_setup.sh                  # stage 1, on the GPU box
 pip install -r requirements.txt
 python -m unittest -v test_metric     # scorer checks; no GPU, no model, no data
 # fill the slots in PROTOCOL.md and the three checks in adapter.py first
